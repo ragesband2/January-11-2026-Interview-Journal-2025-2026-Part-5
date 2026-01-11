@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<title>Interview Journal 2025–2026</title>
+
+<style>
+body {
+    background: radial-gradient(circle at top, #0a0a0a, #000);
+    font-family: Arial, sans-serif;
+    color: #fff;
+    padding: 30px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px cyan;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+}
+
+th, td {
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 15px;
+    vertical-align: top;
+}
+
+th {
+    background: rgba(0,255,255,0.1);
+    text-shadow: 0 0 10px cyan;
+}
+
+.clickable {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.clickable:hover {
+    color: cyan;
+    text-shadow: 0 0 10px cyan;
+}
+
+.journal-text {
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* IMAGE EFFECT */
+.image-box {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.image-box img {
+    width: 220px;
+    border-radius: 15px;
+    animation: hueGlow 2s ease-in-out infinite alternate;
+    box-shadow: 0 0 20px magenta;
+}
+
+@keyframes hueGlow {
+    0% {
+        filter: hue-rotate(0deg) saturate(1.5);
+        box-shadow: 0 0 20px magenta;
+    }
+    100% {
+        filter: hue-rotate(180deg) saturate(2);
+        box-shadow: 0 0 30px cyan;
+    }
+}
+
+.note {
+    text-align: center;
+    opacity: 0.7;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Interview Journal 2025–2026</h1>
+
+<table>
+<thead>
+<tr>
+<th>Tanong</th>
+<th>Sagot (Click para magsalita ang AI)</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td class="clickable" onclick="speakMale(this.innerText)">
+Kung huhusgahan ka ng maykapal anong kontrolado mahal ko sila or mahal kita
+</td>
+
+<td class="journal-text clickable" onclick="speakFemale(this.innerText)">
+Ang sagot ko oo mahal ko sila kasi kung fofovus ka sa isa lang sayang buhay mo dyan ang isa magdradrama pero lahat hindi magdradrama lahat sila jowa ko na. lahat aking party kaya kung sino magalit sa 1 is to 1 sementeryo bagsak hindi ko sya mahal edi mahal ko sila malinaw ba yun ha!!!
+</td>
+</tr>
+</tbody>
+</table>
+
+<div class="image-box">
+<img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e" alt="image1">
+<img src="https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d" alt="image2">
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1" alt="image3">
+</div>
+
+<p class="note">
+Click mo ang mga salita sa table para magsalita ang AI (lalaki o babae).
+</p>
+
+<script>
+function speakMale(text) {
+    const synth = window.speechSynthesis;
+    synth.cancel();
+
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "tl-PH";
+
+    const voices = synth.getVoices();
+    const maleVoice = voices.find(v => v.lang.includes("tl") && v.name.toLowerCase().includes("male"))
+                      || voices.find(v => v.lang.includes("en") && v.name.toLowerCase().includes("male"))
+                      || voices[0];
+
+    utter.voice = maleVoice;
+    utter.rate = 0.95;
+    utter.pitch = 0.8;
+
+    synth.speak(utter);
+}
+
+function speakFemale(text) {
+    const synth = window.speechSynthesis;
+    synth.cancel();
+
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "tl-PH";
+
+    const voices = synth.getVoices();
+    const femaleVoice = voices.find(v => v.lang.includes("tl") && v.name.toLowerCase().includes("female"))
+                        || voices.find(v => v.lang.includes("en") && v.name.toLowerCase().includes("female"))
+                        || voices[1];
+
+    utter.voice = femaleVoice;
+    utter.rate = 0.95;
+    utter.pitch = 1.2;
+
+    synth.speak(utter);
+}
+
+// preload voices
+window.speechSynthesis.onvoiceschanged = () => {};
+</script>
+
+</body>
+</html>
